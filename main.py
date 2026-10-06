@@ -5,11 +5,11 @@ from src.evalute import evaluate_model
 
 def main():
     print("Loading data...")
-    train_df, test_df = load_data()
+    train_df, validation_df, test_df = load_data()
     print("Preprocessing data...")
-    train_sample, test_df = preprocess_data(train_df, test_df)
+    train_df, validation_df, test_df = preprocess_data(train_df, validation_df, test_df)
     print("Training model...")
-    model, vectorizer = train_model(train_sample)
+    model, vectorizer = train_model(train_df)
     print("Evaluating model...")
     evaluate_model(model, vectorizer, test_df)
 
