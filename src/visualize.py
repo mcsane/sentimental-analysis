@@ -41,3 +41,31 @@ def plot_confusion_matrix(y_true, predictions, model_name):
         bbox_inches="tight"
     )
     plt.show()
+
+def plot_tuning_results(results_df, model_name):
+    model_results = results_df[results_df["model"] == model_name]
+    plt.figure()
+    plt.plot(
+        model_results["C"],
+        model_results["train_macro_f1"],
+        marker="o",
+        label="Train"
+    )
+    plt.plot(
+        model_results["C"],
+        model_results["validation_macro_f1"],
+        marker="o",
+        label="Validation"
+    )
+    plt.xscale("log")
+    plt.ylabel("Macro F1")
+    plt.title(f"C-arvon vaikutus: {model_name}")
+    plt.legend()
+    plt.grid()
+    plt.tight_layout()
+    plt.savefig(
+        f"outputs/tuning_results_{model_name}.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.show()

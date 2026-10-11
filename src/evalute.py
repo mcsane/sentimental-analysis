@@ -46,5 +46,4 @@ def evaluate_model(model, vectorizer, test_df, dataset_name="Dataset"):
         "neutral_recall": report["Neutral"]["recall"],
         "neutral_f1": report["Neutral"]["f1-score"],
     }
-    return results
-    
+    return results, predictions

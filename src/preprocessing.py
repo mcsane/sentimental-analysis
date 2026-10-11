@@ -1,5 +1,6 @@
 from sklearn.model_selection import train_test_split
 
+
 def convert_sentiment(star_rating):
     if star_rating <= 2:
         return "Negative"
@@ -20,4 +21,5 @@ def preprocess_data(train_df, validation_df, test_df):
         stratify=train_df["sentiment"],
         random_state=42
     )
+    
     return train_sample, validation_df, test_df
