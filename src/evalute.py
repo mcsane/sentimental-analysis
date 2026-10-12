@@ -3,27 +3,22 @@ from sklearn.metrics import accuracy_score, classification_report, ConfusionMatr
 
 LABELS = ["Negative", "Neutral", "Positive"]
 
-def evaluate_model(model, vectorizer, test_df, dataset_name="Dataset"):
-    x_test = test_df["review_body"]
-    y_test = test_df["sentiment"]
-
-    x_test_tfidf = vectorizer.transform(x_test)
-
-    predictions = model.predict(x_test_tfidf)
+def evaluate_model(model, x, y, dataset_name="Dataset"):
+    predictions = model.predict(x)
 
     accuracy = accuracy_score(
-        y_test,
+        y,
         predictions
     )
 
     macro_f1 = f1_score(
-        y_test,
+        y,
         predictions,
         average="macro"
     )
 
     report = classification_report(
-        y_test,
+        y,
         predictions,
         labels=LABELS,
         output_dict=True,
@@ -32,7 +27,7 @@ def evaluate_model(model, vectorizer, test_df, dataset_name="Dataset"):
     print(f"\n--- {dataset_name} ---")
     print(
         classification_report(
-            y_test,
+            y,
             predictions,
             labels=LABELS,
             digits=3,
