@@ -18,13 +18,17 @@ def plot_confusion_matrix(y_true, predictions, model_name):
     plt.ylabel("Todellinen luokka")
     plt.title(f"Sekaannusmatriisi - {model_name}")
     plt.tight_layout()
+    plt.savefig(
+            f"outputs/confusion_matrix.png",
+            dpi=300,
+            bbox_inches="tight"
+        )
     plt.show()
 
 def plot_tuning_results(results_df, model_name, ngram_range, max_features):
-    ngram_text = str(ngram_range)
     model_results = results_df[
     (results_df["model"] == model_name) &
-        (results_df["ngram_range"] == ngram_text) &
+        (results_df["ngram_range"].astype(str) == str(ngram_range)) &
         (results_df["max_features"] == max_features)
     ].sort_values(by="C")
     plt.figure()
@@ -48,4 +52,79 @@ def plot_tuning_results(results_df, model_name, ngram_range, max_features):
     plt.legend()
     plt.grid()
     plt.tight_layout()
+    filename = model_name.lower().replace(" ", "_")
+    plt.savefig(
+        f"outputs/c_parameter_{filename}.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.show()
+    
+
+def plot_training_size_results(
+    results
+):
+    train_sizes = [
+        result["train_size"]
+        for result in results
+    ]
+
+    train_scores = [
+        result["train_macro_f1"]
+        for result in results
+    ]
+
+    validation_scores = [
+        result["validation_macro_f1"]
+        for result in results
+    ]
+
+    plt.figure()
+
+    plt.plot(
+        train_sizes,
+        train_scores,
+        marker="o",
+        label="Train"
+    )
+
+    plt.plot(
+        train_sizes,
+        validation_scores,
+        marker="o",
+        label="Validation"
+    )
+
+    plt.xlabel(
+        "Opetusaineiston koko"
+    )
+
+    plt.ylabel(
+        "Macro F1"
+    )
+
+    plt.title(
+        "Opetusaineiston koon vaikutus "
+        "mallin suorituskykyyn"
+    )
+
+    plt.xticks(
+        train_sizes,
+        [
+            f"{size // 1000}k"
+            for size in train_sizes
+        ]
+    )
+
+    plt.legend()
+    plt.grid()
+
+    plt.tight_layout()
+
+    plt.savefig(
+        "outputs/training_size_experiment.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
     plt.show()

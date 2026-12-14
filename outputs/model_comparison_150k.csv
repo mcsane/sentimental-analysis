@@ -1,0 +1,3 @@
+accuracy,macro_f1,neutral_precision,neutral_recall,neutral_f1,model,C,ngram_range,max_features
+0.7228,0.6488224648080393,0.4349112426035503,0.294,0.35083532219570407,LinearSVC,1.0,"(1, 2)",40000
+0.736,0.6624298513873976,0.47581903276131043,0.305,0.3717245581962218,Logistic Regression,1.0,"(1, 2)",20000
